@@ -14,7 +14,8 @@ Informe a **URL** onde se encontra a API.
 
 # Intents
 
-## translate_work
+## Intents translate_work
+Crie uma intent chamada **translate_work**
 
 ### Training phrases
 - Como se fala X em inglês 
@@ -32,20 +33,29 @@ Habilite o webhook.
  - [x] Enable webhook call for this intent
  - [ ] Enable webhook call for slot filling
 
-## create_faq
+## Intents create_faq
+Crie uma intent chamada **create_faq**
 
 ### Training phrases
 - Adicione ao Faq
 - Adicione
 - Nova questão
 - Incluir questão
+- Adicione uma pergunta
+- Nova pergunta
 
 ### Action and parameters
 De o nome para esta acion de **create**
 
+> Para os 3 parametros abaixo defina a entity como **@sys.any**
+
+- Crie um parameter name chamado **question**, marque required [x] e em prompts **Entre com a questão**
+- Crie um parameter name chamada **answer**, marque required [x] e em prompts **Entre com a resposta**
+- Crie um parameter name chamada **hashtags**, marque required [x] e em prompts **Quais hashtags (separar por virgula)**
+
 ### Responses
-- Não foi possivel adcionar esta pergunta.
-- Aconteceu algum erro ao adiciona esta pergunta, tente mais tarde.
+- Não foi possivel adicionar esta pergunta.
+- Aconteceu algum erro ao adiciona esta pergunta.
 
 ### Fulfillment
 Habilite o webhook.
@@ -53,7 +63,8 @@ Habilite o webhook.
  - [x] Enable webhook call for this intent
  - [ ] Enable webhook call for slot filling
 
-## list_faq
+## Intents list_faq
+Crie uma intent chamada **list_faq**
 
 ### Training phrases
 - Me mostre as perguntas e respostas
@@ -75,8 +86,12 @@ Habilite o webhook.
  - [x] Enable webhook call for this intent
  - [ ] Enable webhook call for slot filling
 
-## remove_from_faq
-> Selecione **X** e marque com o tipo **@sys.number**
+## Intents remove_from_faq
+Crie uma intent chamada **remove_from_faq**
+
+### Training phrases
+> Selecione **X** e marque com o tipo **@sys.any**
+
 - Remover a pergunta **X** 
 - Delete a pergunta **X**
 - Remova **X**
@@ -84,11 +99,13 @@ Habilite o webhook.
 - Apague a questão **X**
 - Apague **X**
 
-### Training phrases
-
 ### Action and parameters
+De o nome para esta action de **remove**
 
 ### Responses
+
+- Não consegui remover a questão.
+- Não foi possivel deleta a pergunta.
 
 ### Fulfillment
 Habilite o webhook.
@@ -96,10 +113,11 @@ Habilite o webhook.
  - [x] Enable webhook call for this intent
  - [ ] Enable webhook call for slot filling
 
-## search
+## Intents search
+Crie uma intent chamada **search**
 
 ### Training phrases
-> Selecione **X** e marque com o tipo **@sys.number**
+> Selecione **X** e marque com o tipo **@sys.any**
 
 - O que você sabe sobre **X**
 - Encontre **X**
@@ -107,8 +125,14 @@ Habilite o webhook.
 - Consulte por **X**
 
 ### Action and parameters
+De o nome para esta action de **search**
+
+- Crie um parameter name chamado **query** e o entity **@sys.any**
 
 ### Responses
+
+- Nada encontrado.
+- Não conseguir encontrar oque me pediu.
 
 ### Fulfillment
 Habilite o webhook.
@@ -117,7 +141,8 @@ Habilite o webhook.
  - [ ] Enable webhook call for slot filling
 
 
-## search_by_hashtag
+## Intents search_by_hashtag
+Crie uma intent chamada **search_by_hashtag**
 
 ### Training phrases
 > Selecione **X** e marque com o tipo **@sys.any**
@@ -128,8 +153,14 @@ Habilite o webhook.
 - Consulte a hashtag **X**
 
 ### Action and parameters
+De o nome para esta action de **search_by_hashtag**
+
+- Crie um parameter name chamado **query** e o entity **@sys.any**
 
 ### Responses
+
+- Nada encontrado.
+- Não conseguir encontrar esta hashtags.
 
 ### Fulfillment
 Habilite o webhook.
@@ -137,13 +168,14 @@ Habilite o webhook.
  - [x] Enable webhook call for this intent
  - [ ] Enable webhook call for slot filling
 
-## help
+## Intents help
+Crie uma intent chamada **help**
 
 ### Training phrases
 
 - Lista de comandos
 - Comandos
-- O que você sabe fazer?
+- O que você sabe fazer ?
 - Me ajude
 - Pode me ajuda ?
 - Ajuda
