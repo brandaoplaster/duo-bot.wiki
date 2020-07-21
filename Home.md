@@ -14,18 +14,53 @@ Informe a **URL** onde se encontra a API.
 
 # Intents
 
-## Intents translate_work
-Crie uma intent chamada **translate_work**
+## Intents translate_from_to
+Crie uma intent chamada **translate_from_to**
 
 ### Training phrases
-- Como se fala X em inglês 
-- Como se diz X em inglês
-- Traduza x para inglês
+- Traduza
+- Tradução
+- Quero saber a tradução
 
 ### Action and parameters
+De o nome para esta action de **translate_from_to**
+
+> Para os 3 parametros abaixo defina a entity como **@sys.language**
+
+- Crie um paranter name chamado **text**, marque required [x] e em prompts **Me fale a palavra que deseja traduzir**
+- Crie um paranter name chamado **target**, marque required [x] e em prompts **De qual idioma você quer traduzir ? (Exemplo: Traduza “x” de inglês para português)**
+- Crie um paranter name chamado **source**, marque required [x] e em prompts **Para qual idioma você quer traduzir ? (Exemplo: Traduza “x” de inglês para português)** 
 
 ### Responses
-- Não foi possivel traduzir esta palavra
+- Desculpe não conseguir traduzir esta sentença.
+- Não compreendo.
+
+### Fulfillment
+Habilite o webhook.
+
+ - [x] Enable webhook call for this intent
+ - [ ] Enable webhook call for slot filling
+
+
+## Intents translate_to
+Crie uma intent chamada **translate_to**
+
+### Training phrases
+- Como se fala 
+- Como se diz
+- Traduza
+
+### Action and parameters
+De o nome para esta action de **translate_to**
+
+> Para os 2 parametros abaixo defina a entity como **@sys.language**
+
+- Crie um paranter name chamado **text**, marque required [x] e em prompts **Qual palavra deseja traduzir ?**
+- Crie um paranter name chamado **target**, marque required [x] e em prompts **Qual idioma você quer que seja traduzido a palavra ?**
+
+### Responses
+- Desculpe não conseguir traduzir esta sentença.
+- Não compreendo.
 
 ### Fulfillment
 Habilite o webhook.
